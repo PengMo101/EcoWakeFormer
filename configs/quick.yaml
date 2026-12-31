@@ -1,0 +1,23 @@
+# Small CPU configuration for a functional check of the full pipeline (minutes).
+seed: 0
+device: auto
+site:
+  grid: 24
+n_turbines: [8, 12]
+turbines: [iea15]
+model:
+  width: 64
+  layers: 2
+  heads: 4
+train:
+  updates: 60
+  instances_per_update: 2
+  starts: 2
+  transforms: 8
+  lr: 3.0e-4
+  log_every: 5
+  save_every: 20
+eval:
+  starts: 2
+  n_instances: 3
+  n_preferences: 11
